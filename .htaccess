@@ -1,0 +1,34 @@
+# Ativa reescrita
+RewriteEngine On
+RewriteBase /crud/
+
+# 1) Canonicalizações (.php -> sem extensão)
+
+# /crud/index.php -> /crud/
+RewriteCond %{THE_REQUEST} \s/+crud/index\.php[\s?] [NC]
+RewriteRule ^index\.php$ /crud/ [R=301,L]
+
+# /crud/painel.php -> /crud/painel
+RewriteCond %{THE_REQUEST} \s/+crud/painel\.php[\s?] [NC]
+RewriteRule ^painel\.php$ /crud/painel [R=301,L]
+
+# /crud/usuarios.php -> /crud/usuarios
+RewriteCond %{THE_REQUEST} \s/+crud/usuarios\.php[\s?] [NC]
+RewriteRule ^usuarios\.php$ /crud/usuarios [R=301,L]
+
+# 2) Não reescrever arquivos ou pastas reais (css/js/img/uploads etc.)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 3) Rotas limpas que apontam para arquivos .php específicos
+# /crud/painel -> painel.php
+RewriteRule ^painel/?$ painel.php [L]
+
+# /crud/usuarios -> usuarios.php
+RewriteRule ^usuarios/?$ usuarios.php [L]
+
+# 4) (Opcional) Catch‑all do seu MVC: o resto vai para index.php
+# Se o index.php é seu front controller, mantenha esta regra.
+# Se NÃO usa front controller, você pode remover esta linha.
+RewriteRule ^ index.php [L]

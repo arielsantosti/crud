@@ -1,0 +1,5 @@
+body{
+    background-color:black;
+    background-image: linear-gradient(315deg, black 6%, #ffffff 77%);
+    height: 1000px;
+}
